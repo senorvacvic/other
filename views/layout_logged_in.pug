@@ -1,0 +1,39 @@
+html(lang="de")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title OTHer
+        link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css")
+        link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous")
+
+    body
+        div.container.mt-4
+            div.row
+                block navbar
+                    div.col#navbar
+                        img.mb-4(src="/img/logo.svg" width="50")
+                        div.fs-5.my-4
+                            i.bi.bi-house-door-fill.mx-3
+                            a.nav-link.text-black(href="/") Startseite
+                        div.fs-5.my-4
+                            i.bi.bi-person-fill.mx-3
+                            a.nav-link.text-black(href="/myprofile") Mein Profil
+                        div.fs-5.my-4
+                            i.bi.bi-people-fill.mx-3
+                            a.nav-link.align-middle.text-black(href="/users") Nutzer
+                        div
+                            a(href="/createOther")
+                                button.btn.btn-primary.m-2(type="button") Othern
+                        div
+                            a(href="/logout")
+                                button.btn.btn-primary.m-2(type="button") Logout
+                block content
+                    div.col-6#test contentbereich für einzelne seiten
+                block searchbar
+                    div.col.search-container
+                        form(action="/search", method="get")
+                            div.input-group
+                                span.input-group-text.bg-secondary-subtle
+                                    i.bi.bi-search
+                                input.form-control(type="text", placeholder="Other Nutzer suchen", name="search_name")
+        script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous")

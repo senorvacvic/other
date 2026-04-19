@@ -1,0 +1,20 @@
+extends layout_logged_out
+
+block content
+    div.col-8
+        ul.list-unstyled
+            each item in others
+                li
+                    div.d-flex
+                        img.rounded-circle.m-3(src="img/users/" + item.profile_pic + ".png", alt="profile_picture", width="100px", height="100px")
+                        div.d-flex.flex-column.mt-3
+                            p.mb-1=item.name
+                                span.text-black-50="@" + item.name + " • "
+                                span.text-black-50
+                                    | #{new Date(item.created).toLocaleDateString('de-DE')}
+                                span.text-black-50 &#32;um&#32;
+                                span.text-black-50
+                                    | #{new Date(item.created).toLocaleTimeString('de-DE')}
+                            p=item.text
+
+

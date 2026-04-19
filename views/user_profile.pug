@@ -1,0 +1,43 @@
+extends layout_logged_in
+
+block content
+    div.col-8
+        div.container
+            h3 Nutzerprofil
+            div.row
+                div
+                    img(src="/img/users/" + user.profile_pic + ".png", alt="profile picture of " + user.name, width="200", height="200").rounded-circle.m-3
+                h5=user.name
+                    span.text-black-50="@" + user.name
+                div.m-2
+                    h6 Über mich:
+                    p=user.bio_text
+                div.m-2
+                    h6 Geburtsdatum:&#32;
+                        | #{new Date(user.birthday).toLocaleDateString('de-DE')}
+                div.m-2
+                    h6 Profil erstellt am:&#32;
+                        | #{new Date(user.created).toLocaleDateString('de-DE')}
+                div.m-2.fw-bold
+                    h6.fw-bold Follower
+                    p=follower_count
+                div.m-2.fw-bold
+                    h6.fw-bold Gefolgt
+                    p=following_count
+
+
+                h5 #{other_count} Others:
+                ul.list-unstyled
+                    each item in others
+                        li
+                            div.d-flex
+                                img.rounded-circle.m-3(src="/img/users/" + user.profile_pic + ".png", alt="profile_picture", width="100px", height="100px")
+                                div.d-flex.flex-column.mt-3
+                                    p.mb-1=user.name
+                                        span.text-black-50="@" + user.name + " • "
+                                        span.text-black-50
+                                            | #{new Date(item.created).toLocaleDateString('de-DE')}
+                                        span.text-black-50 &#32;um&#32;
+                                        span.text-black-50
+                                            | #{new Date(item.created).toLocaleTimeString('de-DE')}
+                                    p=item.text

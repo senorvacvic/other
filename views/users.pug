@@ -1,0 +1,21 @@
+extends layout_logged_in
+
+block content
+    div.col-8
+        h3 Nutzerübersicht
+        ul
+            each item in users
+                div.d-flex.align-items-center
+                    img(src="/img/users/" + item.profile_pic + ".png", alt="profile picture of " + item.name, width="50", height="50").rounded-circle.m-3
+                    p=item.name
+                        span.text-black-50="@" + item.name
+                    if item.is_following
+                        form(action="unfollow", method="post").mx-2
+                            input(type="hidden", name="followee_id", value=item.user_id)
+                            button.btn.btn-danger(type="submit" name="action" value=item.user_id) Entfolgen
+                    else
+                        form(action="follow", method="post").mx-2
+                            input(type="hidden", name="followee_id", value=item.user_id)
+                            button.btn.btn-primary(type="submit" name="action" value = item.user_id) Folgen
+
+                    a.link-secondary.underline(href="users/" + item.user_id) zum Profil

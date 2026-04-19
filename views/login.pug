@@ -1,0 +1,15 @@
+extends layout_logged_out
+
+block content
+    form.col-8(action="/login" method="post")
+        div.my-1
+            label.m-2(for="name") Benutzername:
+            input#name(type="text" name="name")
+        div.my-1
+            label.m-2(for="password") Passwort:
+            input#password(type="password" name="password")
+        div.button
+            button.btn.btn-primary.my-2(type="submit") Einloggen
+
+    if login_error
+        div.alert.alert-danger(role="alert") #{login_error}

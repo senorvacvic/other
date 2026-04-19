@@ -1,0 +1,11 @@
+extends layout_logged_in
+
+block content
+    div.col-8
+        h3 Othern
+        form(action="createOther", method="post").mb-3
+            textarea.form-control#postContent(name="text", rows="5")
+            button.btn.btn-primary(type="submit") Othern
+
+    if create_error
+        div.alert.alert-danger.col-8(role="alert") #{create_error}
